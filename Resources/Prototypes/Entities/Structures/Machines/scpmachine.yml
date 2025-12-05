@@ -1,0 +1,82 @@
+- type: entity
+  id: Scp914
+  parent: BaseStructure
+  name: strange machine
+  suffix: SCP-914
+  description: It has an input hatch, an output hatch, and a dial with 5 settings. These settings read "ROUGH", "COARSE", "1:1", "FINE" and "VERY FINE".
+  placement:
+    mode: AlignTileAny
+  components:
+  - type: EntityStorage
+    isCollidableWhenOpen: true
+    enteringOffset: -2.2,-1.4
+    capacity: 1
+  - type: ContainerContainer
+    containers:
+      entity_storage: !type:Container
+  - type: ResistLocker
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: AmbientSound
+    enabled: false
+    range: 6
+    volume: -4
+    sound:
+      path: /Audio/Ambience/Objects/reclaimer_ambience.ogg
+  - type: Scp914
+    #settingSound:
+    #  path: /Audio/Weapons/click.ogg
+    #  params:
+    #    volume: -3
+    #finishSound:
+    #  path: /Audio/Weapons/click.ogg
+    #  params:
+    #    volume: -3
+  - type: AccessReader
+    access: [[ "ResearchDirector" ]]
+  - type: InteractionOutline
+  #- type: SpriteFade   Makes the sprite fade when you're inside the machine, which looks weird
+  - type: Sprite
+    sprite: Structures/Machines/scp914.rsi
+    offset: 0,1
+    drawdepth: Mobs
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: input-closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: output-open
+      map: ["enum.Scp914Visuals.Output"]
+    - state: rough
+      map: ["enum.Scp914Visuals.Setting"]
+  - type: EntityStorageVisuals
+    stateDoorOpen: input-open
+    stateDoorClosed: input-closed
+  - type: GenericVisualizer
+    visuals:
+      enum.Scp914Visuals.Setting:
+        enum.Scp914Visuals.Setting:
+          Rough: { visible: true, state: rough }
+          Coarse: { visible: true, state: coarse}
+          Onetoone: { visible: true, state: onetoone }
+          Fine: { visible: true, state: fine }
+          Veryfine: { visible: true, state: veryfine }
+      enum.Scp914Visuals.Output:
+        enum.Scp914Visuals.Output:
+          Closed: { visible: true, state: output-closed }
+          Open: { visible: true, state: output-open }
+  - type: Appearance
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-2.8,-0.9,2.8,0.3"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer

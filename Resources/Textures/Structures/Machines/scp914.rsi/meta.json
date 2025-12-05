@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Created by TheSecondLord (Github) / @livelaughlord (Discord)",
+  "size": {
+    "x": 256,
+    "y": 128
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "input-closed"
+    },
+    {
+      "name": "input-open"
+    },
+    {
+      "name": "output-closed"
+    },
+    {
+      "name": "output-open"
+    },
+    {
+      "name": "coarse"
+    },
+    {
+      "name": "rough"
+    },
+    {
+      "name": "onetoone"
+    },
+    {
+      "name": "fine"
+    },
+    {
+      "name": "veryfine"
+    }
+    
+  ]
+}
